@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro Earning App</title>
+<style>
+  * { box-sizing: border-box; font-family: Arial, sans-serif; }
+  body { background: #f0f2f5; display: flex; justify-content: center; padding: 20px; margin: 0; }
+  .app-container { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 100%; max-width: 400px; text-align: center; }
+  h2 { color: #333; margin-top: 0; }
+  .coin-board { background: #ffcc00; color: #333; font-size: 24px; font-weight: bold; padding: 15px; border-radius: 10px; margin-bottom: 25px; }
+  .section-title { font-size: 18px; color: #555; text-align: left; margin-bottom: 10px; font-weight: bold; }
+  
+  button { width: 100%; padding: 12px; margin-bottom: 15px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.2s; color: white; }
+  .btn-ad { background: #007bff; }
+  .btn-spin { background: #fd7e14; }
+  .btn-captcha { background: #6f42c1; }
+  .btn-withdraw { background: #28a745; margin-top: 10px; }
+  button:active { opacity: 0.8; transform: scale(0.98); }
+
+  .withdraw-box { margin-top: 25px; padding-top: 20px; border-top: 2px dashed #ccc; text-align: left; }
+  select, input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<div class="app-container">
+  <h2>🚀 Rewards Pro</h2>
+  
+  <div class="coin-board">
+    🪙 Coins: <span id="coinBalance">0</span>
+  </div>
+
+  <div class="section-title">Earn Coins</div>
+  <button class="btn-ad" onclick="watchAd()">📺 Watch Ad (+50 Coins)</button>
+  <button class="btn-spin" onclick="spinWheel()">🎰 Spin Wheel (10-100 Coins)</button>
+  <button class="btn-captcha" onclick="solveCaptcha()">🔠 Fill Captcha (+20 Coins)</button>
+
+  <div class="withdraw-box">
+    <div class="section-title">Withdraw (1000 Coins = ₹10)</div>
+    
+    <label>Select Method:</label>
+    <select id="withdrawMethod">
+      <option value="google_play">Google Play Voucher</option>
+      <option value="upi">UPI Cash</option>
+    </select>
+
+    <label>Enter Details:</label>
+    <input type="text" id="userDetails" placeholder="Enter Email or UPI ID">
+
+    <button class="btn-withdraw" onclick="redeem()">💸 Redeem ₹10</button>
+  </div>
+</div>
+
+<script>
+  let coins = 0;
+
+  function updateDisplay() {
+    document.getElementById("coinBalance").innerText = coins;
+  }
+
+  function watchAd() {
+    // Yahan real Ad network ka code aayega (jaise AdMob)
+    alert("Ad is playing... ⏳\n\n✅ Ad Finished! You got 50 coins.");
+    coins += 50;
+    updateDisplay();
+  }
+
+  function spinWheel() {
+    let winAmount = Math.floor(Math.random() * 91) + 10; // 10 se 100 ke beech
+    alert("Spinning the wheel... 🎰\n\n🎉 Congrats! You won " + winAmount + " coins.");
+    coins += winAmount;
+    updateDisplay();
+  }
+
+  function solveCaptcha() {
+    let captchaCode = Math.floor(1000 + Math.random() * 9000); // 4 digit random code
+    let userInput = prompt("Please enter this Captcha to earn coins: " + captchaCode);
+    
+    if (userInput == captchaCode) {
+      alert("✅ Captcha Verified! You got 20 coins.");
+      coins += 20;
+      updateDisplay();
+    } else {
+      alert("❌ Wrong Captcha! Try again.");
+    }
+  }
+
+  function redeem() {
+    let method = document.getElementById("withdrawMethod").value;
+    let details = document.getElementById("userDetails").value.trim();
+
+    if (details === "") {
+      alert("Bhai, pehle apni UPI ID ya Email toh daal!");
+      return;
+    }
+
+    if (coins >= 1000) {
+      coins -= 1000;
+      updateDisplay();
+      
+      if (method === "upi") {
+        alert("✅ Success! ₹10 will be sent to UPI: " + details + " within 24 hours.");
+      } else {
+        alert("✅ Success! ₹10 Google Play Redeem Code sent to: " + details + "\n\nDemo Code: ABCD-1234-EFGH-5678");
+      }
+    } else {
+      let required = 1000 - coins;
+      alert("⚠️ Balance kam hai! Tujhe aur " + required + " coins chahiye withdraw karne ke liye.");
+    }
+  }
+</script>
+
+</body>
+</html>
